@@ -1,0 +1,21 @@
+<body style="background-color: black; color: white;">
+    <div>
+        <h1 style="text-align: center;">Your local time is</h1>
+        <div style="background-color: red; border: rgb(222, 117, 117); padding: 10px;  margin-left: 700px;margin-right: 700px; border-radius: 12px; " class="timebox">
+
+        </div>
+    </div>
+
+<script>
+
+    let timebox = document.querySelector(".timebox");
+
+setInterval(function(){
+   let date = new Date();
+
+    timebox.innerHTML = date.toLocaleTimeString();
+
+}, 1000)
+</script>
+
+</body>

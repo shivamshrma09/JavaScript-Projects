@@ -1,0 +1,51 @@
+<head>
+<title>Body Mass Index</title>
+</head>
+<body style="background-color: black; color: white; display: inline;">
+<h1>BMI Calculator</h1>
+
+
+<input type="number" id="weight" placeholder="Enter your weight in kg" style="padding: 5px; border: black; border-radius: 4px;"/>
+<br/>
+<br/>
+
+<input type="number" id="height" placeholder="Enter your height in cm" style="padding: 5px; border: black; border-radius: 4px;"/>
+<br/>
+<br/>
+
+<button id="calculate" style="background-color: rgb(91, 91, 189); color: black; border-radius: 10px; padding: 5px; border: 1px;">Calculate BMI</button>
+<div id="result"></div>
+</div>
+
+<script>
+    const weightInput = document.getElementById("weight");
+    const heightInput = document.getElementById("height");
+
+    const calculateButton = document.getElementById("calculate");
+    const resultDiv = document.getElementById("result");
+
+    calculateButton.addEventListener("click", (e) => {
+        weightInput.value = weightInput.value.trim();
+        heightInput.value = heightInput.value.trim();
+
+
+        if(weightInput.value == 0|| heightInput.value == 0) {
+            alert("Please enter both weight and height!");
+            return;
+        }
+
+        const weight = parseFloat(weightInput.value);
+
+        const heightInMeters = parseFloat(heightInput.value) / 100;
+        const bmi = weight / (heightInMeters * heightInMeters);
+        resultDiv.textContent = `Your BMI is: ${bmi.toFixed(2)}`;
+
+
+
+
+    })
+
+
+
+</script>
+</body>

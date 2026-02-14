@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html>
+<body>
+  <h1 style="text-align: center;">Color Scheme Switcher</h1>
+  <div style="display: flex; flex-direction: row; gap: 20px; margin-left: 300px; margin-right: 300px;">
+    <button style="padding: 20px; background-color: yellow; border: 2px solid black; border-radius: 10px; flex: 1; min-height: 50px;" ></button>
+    <button style="padding: 20px; background-color: white; border: 2px solid black; border-radius: 10px; flex: 1; min-height: 50px;"></button>
+    <button style="padding: 20px; background-color: blue; border: 2px solid black; border-radius: 10px; flex: 1; min-height: 50px; color: white;"></button>
+    <button style="padding: 20px; background-color: gray; border: 2px solid black; border-radius: 10px; flex: 1; min-height: 50px; color: white;"></button>
+  </div>
+    <h1 style="text-align: center;">Try clicking on one of the colors above
+</h1>
+  <h1 style="text-align: center;">to change the background color of this page!</h1>
+<script>
+
+    const colourArray = ['yellow' , 'white' , 'blue', 'gray']
+
+    const button = document.querySelectorAll("button");
+    console.log(button);
+    
+     button.forEach((button, index) => {
+        button.addEventListener("click", (e) => {
+            console.log(e.target);
+            alert(`You have clicked the ${colourArray[index]} button!`);
+            document.body.style.backgroundColor = colourArray[index];
+        });
+     });
+
+
+
+  
+</script>
+</body>
+</html>

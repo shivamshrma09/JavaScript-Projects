@@ -1,0 +1,35 @@
+<body>
+    <div>
+       <h3>Try and guss a random number between 1 and 100</h3>
+       <h3>You have 10 attempted to guss the righ number</h3>
+
+       <h1>Guess a Number</h1>
+       <input type="text" id="number">
+       <button >Guess The Number</button>
+       <span>Previous guess: </span>
+       <span id="previousGuess"></span>
+    </div>
+
+    <script>
+        let randomNumber = Math.floor(Math.random() * 100) + 1;
+        console.log(randomNumber)
+        let previousGuess = document.getElementById("previousGuess");
+        let guessButton = document.querySelector("button");
+        let numberInput = document.getElementById("number");
+        let arrya =[];
+
+guessButton.addEventListener("click", function(){
+
+        if(numberInput.value.trim() === ""){
+            alert("Please enter a number between 1 and 100");
+        }
+         else if(numberInput.value.trim() === randomNumber){
+            alert("You guess it right");
+        }else{
+            alert("Try again");
+            previousGuess.textContent = numberInput ;
+            
+        }
+    })
+    </script>
+</body>
